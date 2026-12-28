@@ -3,15 +3,16 @@ import { Button } from '../ui/button';
 import React from 'react';
 import { VscCode } from "react-icons/vsc";
 
-
 function Logo() {
   return (
-    <Button size='icon' asChild="true">
-      <Link href='/'>
-      <VscCode className='w-6 h-6'/>
-      </Link>
+    <Button
+      size='icon'
+      nativeButton={false}
+      render={<Link href='/' aria-label='Home' />}
+    >
+      <VscCode className='size-6' />
     </Button>
-  )
+  );
 }
 
-export default Logo
+export default Logo;

@@ -15,18 +15,27 @@ import React from "react";
 function LinksDropdown() {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline" className="flex gap-4 max-w-[100px]">
-          <LuAlignLeft className="w-6 h-6" />
-        </Button>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            variant="outline"
+            className="flex gap-4 max-w-[100px]"
+            aria-label="Navigation menu"
+          />
+        }
+      >
+        <LuAlignLeft className="size-6" />
       </DropdownMenuTrigger>
+
       <DropdownMenuContent className="w-40" align="start" sideOffset={10}>
         {links.map((link) => {
           return (
-            <DropdownMenuItem key={link.href}>
-              <Link href={link.href} className="capitalize w-full">
+            <DropdownMenuItem
+              key={link.href}
+              render={<Link href={link.href} />}
+              className="capitalize w-full"
+            >
               {link.label}
-              </Link>
             </DropdownMenuItem>
           );
         })}
